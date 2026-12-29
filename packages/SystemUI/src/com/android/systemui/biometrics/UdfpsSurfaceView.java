@@ -20,7 +20,9 @@ import android.annotation.NonNull;
 import android.annotation.Nullable;
 import android.content.Context;
 import android.graphics.drawable.Drawable;
+import android.graphics.BlendMode;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
 import android.graphics.RectF;
@@ -51,6 +53,7 @@ public class UdfpsSurfaceView extends SurfaceView implements SurfaceHolder.Callb
 
     @NonNull private final SurfaceHolder mHolder;
     @NonNull private final Paint mSensorPaint;
+    @Nullable private final UdfpsPressDimming mPressDimming;
 
     @Nullable private GhbmIlluminationListener mGhbmIlluminationListener;
     @Nullable private Runnable mOnDisplayConfigured;
@@ -78,6 +81,9 @@ public class UdfpsSurfaceView extends SurfaceView implements SurfaceHolder.Callb
         mSensorPaint.setStyle(Paint.Style.FILL);
 
         mUdfpsIconPressed = context.getDrawable(R.drawable.udfps_icon_pressed);
+
+        mPressDimming = context.getResources().getBoolean(R.bool.config_udfpsDimOnPress)
+                ? new UdfpsPressDimming(context) : null;
     }
 
     @Override public void surfaceCreated(SurfaceHolder holder) {
@@ -141,6 +147,10 @@ public class UdfpsSurfaceView extends SurfaceView implements SurfaceHolder.Callb
         Canvas canvas = null;
         try {
             canvas = mHolder.lockHardwareCanvas();
+            if (mPressDimming != null) {
+                // Part of the same buffer as the dot, so that both show up in the same frame.
+                canvas.drawColor(Color.argb(mPressDimming.getAlpha(), 0, 0, 0), BlendMode.SRC);
+            }
             mUdfpsIconPressed.setBounds(
                     Math.round(sensorRect.left),
                     Math.round(sensorRect.top),

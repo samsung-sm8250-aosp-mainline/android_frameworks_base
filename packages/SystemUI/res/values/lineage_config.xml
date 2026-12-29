@@ -21,6 +21,11 @@
     <!-- Whether to enable framework dimming for UDFPS -->
     <bool name="config_udfpsFrameworkDimming">false</bool>
 
+    <!-- Whether to dim what surrounds the UDFPS pressed view while a finger is on the sensor.
+         Unlike config_udfpsFrameworkDimming, the panel is only bright during that time. Uses the
+         same table. -->
+    <bool name="config_udfpsDimOnPress">false</bool>
+
     <!-- Brightness-to-alpha lookup table (LUT) for UDFPS framework dimming.
          Each entry is in the format <brightness>,<alpha> where:
            - brightness = panel backlight level
