@@ -807,6 +807,7 @@ public class WindowManagerService extends IWindowManager.Stub
     WindowManagerInternal.OnImeRequestedChangedListener mOnImeRequestedChangedListener;
 
     SettingsObserver mSettingsObserver;
+    final UpscaleController mUpscaleController;
     final EmbeddedWindowController mEmbeddedWindowController;
     final AnrController mAnrController;
 
@@ -1527,6 +1528,7 @@ public class WindowManagerService extends IWindowManager.Stub
         mLatencyTracker = LatencyTracker.getInstance(context);
 
         mSettingsObserver = new SettingsObserver();
+        mUpscaleController = new UpscaleController(mContext);
 
         mSurfaceAnimationRunner = new SurfaceAnimationRunner(mTransactionFactory,
                 mPowerManagerInternal);
@@ -6106,6 +6108,9 @@ public class WindowManagerService extends IWindowManager.Stub
         mSnapshotController.systemReady();
         mAppCompatCameraPolicy.start();
         UiThread.getHandler().post(mSettingsObserver::loadSettings);
+        mUpscaleController.systemReady(UiThread.getHandler());
+        mAtmService.registerCompatScaleProvider(
+                CompatScaleProvider.COMPAT_SCALE_MODE_UPSCALE, mUpscaleController);
         IVrManager vrManager = IVrManager.Stub.asInterface(
                 ServiceManager.getService(Context.VR_SERVICE));
         if (vrManager != null) {

@@ -4975,13 +4975,21 @@ public final class SurfaceControl implements Parcelable {
         public static final int SAMPLE_BEHIND = 1;
 
         /**
+         * Like {@link #SAMPLE_SELF}, and also for the buffers of the SurfaceControls below this
+         * one that do not have an effect of their own.
+         *
+         * @hide
+         */
+        public static final int SAMPLE_SELF_AND_CHILDREN = 2;
+
+        /**
          * Sets the post-process effect for the layer.
          *
          * @param sc The SurfaceControl to set the effect on.
          * @param shader The shader to use.
          * @param uniforms The uniforms to pass to the shader.
-         * @param target The target of the effect, either {@link #SAMPLE_SELF}
-         *               or {@link #SAMPLE_BEHIND}.
+         * @param target The target of the effect, one of {@link #SAMPLE_SELF},
+         *               {@link #SAMPLE_BEHIND} or {@link #SAMPLE_SELF_AND_CHILDREN}.
          * @return This Transaction.
          * @hide
          */

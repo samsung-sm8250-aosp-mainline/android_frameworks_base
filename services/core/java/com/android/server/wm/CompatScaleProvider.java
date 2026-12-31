@@ -38,6 +38,7 @@ public interface CompatScaleProvider {
         COMPAT_SCALE_MODE_SYSTEM_FIRST,
         COMPAT_SCALE_MODE_GAME,
         COMPAT_SCALE_MODE_PRODUCT,
+        COMPAT_SCALE_MODE_UPSCALE,
         COMPAT_SCALE_MODE_SYSTEM_LAST, // Update this when adding new ids
     })
     @Retention(RetentionPolicy.SOURCE)
@@ -64,11 +65,17 @@ public interface CompatScaleProvider {
     int COMPAT_SCALE_MODE_PRODUCT = 2;
 
     /**
+     * The identifier for {@link UpscaleController}.
+     * @hide
+     */
+    int COMPAT_SCALE_MODE_UPSCALE = 3;
+
+    /**
      * The final id, used by the framework to determine the valid range of ids. Update this when
      * adding new ids.
      * @hide
      */
-    int COMPAT_SCALE_MODE_SYSTEM_LAST = COMPAT_SCALE_MODE_PRODUCT;
+    int COMPAT_SCALE_MODE_SYSTEM_LAST = COMPAT_SCALE_MODE_UPSCALE;
 
     /**
      * Returns {@code true} if the id is in the range of valid system services

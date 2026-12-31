@@ -3456,6 +3456,7 @@ class WindowState extends WindowContainer<WindowState> implements WindowManagerP
         mWinAnimator.mSurfaceControl = isClientLocal()
                 ? new SurfaceControl(surface, "setClientSurface") : surface;
         getPendingTransaction().reparent(surface, mSurfaceControl);
+        mWmService.mUpscaleController.onSurfaceCreated(this, surface, getPendingTransaction());
         mWinAnimator.resetDrawState();
         setHasSurface(true);
         mInputWindowHandle.forceChange();
